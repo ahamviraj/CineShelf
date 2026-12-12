@@ -37,7 +37,7 @@ def build_poster_widget(
             width=width,
             height=height,
             fit="cover",
-            border_radius=ft.border_radius.all(10),
+            border_radius=ft.BorderRadius.all(10),
         )
 
     return ft.Container(
@@ -45,7 +45,7 @@ def build_poster_widget(
         height=height,
         bgcolor=palette.card_elevated,
         border_radius=10,
-        border=ft.border.all(1, palette.border_subtle),
+        border=ft.Border.all(1, palette.border_subtle),
         alignment=ft.Alignment(0, 0),
         padding=12,
         content=ft.Column(
@@ -80,7 +80,7 @@ def build_media_card(
         ft.Container(
             bgcolor=badge_color,
             border_radius=6,
-            padding=ft.padding.symmetric(horizontal=6, vertical=2),
+            padding=ft.Padding.symmetric(horizontal=6, vertical=2),
             content=ft.Text(
                 item.status.label,
                 size=10,
@@ -94,7 +94,7 @@ def build_media_card(
             ft.Container(
                 bgcolor=palette.local_badge,
                 border_radius=6,
-                padding=ft.padding.symmetric(horizontal=6, vertical=2),
+                padding=ft.Padding.symmetric(horizontal=6, vertical=2),
                 content=ft.Text(
                     "LOCAL",
                     size=9,
@@ -113,7 +113,7 @@ def build_media_card(
     return ft.Container(
         bgcolor=palette.surface,
         border_radius=12,
-        border=ft.border.all(1, palette.border_subtle),
+        border=ft.Border.all(1, palette.border_subtle),
         padding=8,
         ink=True,
         on_click=lambda _: on_click(item),

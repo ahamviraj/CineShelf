@@ -39,7 +39,7 @@ def open_detail_dialog(
         focused_border_color=palette.accent_crimson,
     )
 
-    status_buttons: dict[WatchStatus, ft.ElevatedButton] = {}
+    status_buttons: dict[WatchStatus, ft.Button] = {}
 
     def refresh_status_buttons() -> None:
         for st, btn in status_buttons.items():
@@ -54,7 +54,7 @@ def open_detail_dialog(
         page.update()
 
     for st in (WatchStatus.WATCHED, WatchStatus.UNWATCHED, WatchStatus.PLAN_TO_WATCH):
-        status_buttons[st] = ft.ElevatedButton(
+        status_buttons[st] = ft.Button(
             content=st.label,
             on_click=lambda _, s=st: pick_status(s),
         )
@@ -88,7 +88,7 @@ def open_detail_dialog(
                                     weight=ft.FontWeight.BOLD,
                                     color=palette.local_badge,
                                 ),
-                                ft.ElevatedButton(
+                                ft.Button(
                                     content="Play in External Player",
                                     icon=ft.Icons.PLAY_ARROW,
                                     bgcolor=palette.accent_crimson,
@@ -153,20 +153,19 @@ def open_detail_dialog(
                         vertical_alignment=ft.CrossAxisAlignment.START,
                         controls=[
                             build_poster_widget(item, palette, width=120, height=175),
-                            ft.Expanded(
-                                child=ft.Column(
-                                    spacing=6,
-                                    controls=[
-                                        ft.Text(meta_line, size=12, color=palette.text_muted),
-                                        ft.Text(
-                                            item.overview or "No synopsis cached yet.",
-                                            size=12,
-                                            color=palette.text_primary,
-                                            max_lines=6,
-                                            overflow=ft.TextOverflow.ELLIPSIS,
-                                        ),
-                                    ],
-                                )
+                            ft.Column(
+                                expand=True,
+                                spacing=6,
+                                controls=[
+                                    ft.Text(meta_line, size=12, color=palette.text_muted),
+                                    ft.Text(
+                                        item.overview or "No synopsis cached yet.",
+                                        size=12,
+                                        color=palette.text_primary,
+                                        max_lines=6,
+                                        overflow=ft.TextOverflow.ELLIPSIS,
+                                    ),
+                                ],
                             ),
                         ],
                     ),
@@ -188,7 +187,7 @@ def open_detail_dialog(
                 content="Cancel",
                 on_click=lambda _: (setattr(dialog, "open", False), page.update()),
             ),
-            ft.ElevatedButton(
+            ft.Button(
                 content="Save",
                 bgcolor=palette.accent_crimson,
                 color="#FFFFFF",

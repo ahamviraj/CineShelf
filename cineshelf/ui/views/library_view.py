@@ -81,7 +81,7 @@ class LibraryView(ft.Container):
                     spacing=10,
                     controls=[
                         self.search_field,
-                        ft.ElevatedButton(
+                        ft.Button(
                             content="Scan Folder",
                             icon=ft.Icons.REFRESH,
                             bgcolor=palette.accent_crimson,

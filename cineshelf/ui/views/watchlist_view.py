@@ -76,7 +76,7 @@ class WatchlistView(ft.Container):
             (WatchStatus.PLAN_TO_WATCH, f"Plan to Watch ({counts[WatchStatus.PLAN_TO_WATCH]})"),
         ]
         self.tabs_row.controls = [
-            ft.ElevatedButton(
+            ft.Button(
                 content=label,
                 bgcolor=(
                     self.palette.accent_crimson

@@ -50,7 +50,7 @@ class DiscoverView(ft.Container):
                     spacing=10,
                     controls=[
                         self.query_field,
-                        ft.ElevatedButton(
+                        ft.Button(
                             content="Search",
                             icon=ft.Icons.SEARCH,
                             bgcolor=palette.accent_crimson,
@@ -134,38 +134,37 @@ class DiscoverView(ft.Container):
         return ft.Container(
             bgcolor=self.palette.surface,
             border_radius=10,
-            border=ft.border.all(1, self.palette.border_subtle),
+            border=ft.Border.all(1, self.palette.border_subtle),
             padding=10,
             content=ft.Row(
                 spacing=12,
                 vertical_alignment=ft.CrossAxisAlignment.CENTER,
                 controls=[
                     poster,
-                    ft.Expanded(
-                        child=ft.Column(
-                            spacing=4,
-                            controls=[
-                                ft.Text(
-                                    r.title,
-                                    size=15,
-                                    weight=ft.FontWeight.W_600,
-                                    color=self.palette.text_primary,
-                                ),
-                                ft.Text(meta, size=12, color=self.palette.text_muted),
-                                ft.Text(
-                                    r.overview or "Click to add to your watchlist.",
-                                    size=12,
-                                    color=self.palette.text_muted,
-                                    max_lines=2,
-                                    overflow=ft.TextOverflow.ELLIPSIS,
-                                ),
-                            ],
-                        )
+                    ft.Column(
+                        expand=True,
+                        spacing=4,
+                        controls=[
+                            ft.Text(
+                                r.title,
+                                size=15,
+                                weight=ft.FontWeight.W_600,
+                                color=self.palette.text_primary,
+                            ),
+                            ft.Text(meta, size=12, color=self.palette.text_muted),
+                            ft.Text(
+                                r.overview or "Click to add to your watchlist.",
+                                size=12,
+                                color=self.palette.text_muted,
+                                max_lines=2,
+                                overflow=ft.TextOverflow.ELLIPSIS,
+                            ),
+                        ],
                     ),
                     ft.Column(
                         spacing=6,
                         controls=[
-                            ft.ElevatedButton(
+                            ft.Button(
                                 content="Plan to Watch",
                                 bgcolor=self.palette.accent_crimson,
                                 color="#FFFFFF",

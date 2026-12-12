@@ -54,9 +54,6 @@ class SettingsView(ft.Container):
                 ft.dropdown.Option("merge", "Merge (Newer wins)"),
                 ft.dropdown.Option("replace", "Replace All"),
             ],
-            on_change=lambda e: setattr(
-                self, "import_mode", "replace" if e.control.value == "replace" else "merge"
-            ),
         )
 
         self.content = ft.ListView(
@@ -71,13 +68,13 @@ class SettingsView(ft.Container):
                             spacing=8,
                             controls=[
                                 self.folder_input,
-                                ft.ElevatedButton(
+                                ft.Button(
                                     content="Add Path",
                                     bgcolor=palette.card_elevated,
                                     color=palette.text_primary,
                                     on_click=lambda _: self._add_manual_folder(),
                                 ),
-                                ft.ElevatedButton(
+                                ft.Button(
                                     content="Browse",
                                     icon=ft.Icons.FOLDER_OPEN,
                                     bgcolor=palette.accent_crimson,
@@ -87,7 +84,7 @@ class SettingsView(ft.Container):
                             ],
                         ),
                         self.folders_column,
-                        ft.ElevatedButton(
+                        ft.Button(
                             content="Scan Assigned Folders Now",
                             icon=ft.Icons.PLAYLIST_ADD_CHECK,
                             bgcolor=palette.accent_crimson,
@@ -105,7 +102,7 @@ class SettingsView(ft.Container):
                             spacing=10,
                             vertical_alignment=ft.CrossAxisAlignment.CENTER,
                             controls=[
-                                ft.ElevatedButton(
+                                ft.Button(
                                     content="Export JSON",
                                     icon=ft.Icons.DOWNLOAD,
                                     bgcolor=palette.accent_crimson,
@@ -159,7 +156,7 @@ class SettingsView(ft.Container):
         return ft.Container(
             bgcolor=self.palette.surface,
             border_radius=12,
-            border=ft.border.all(1, self.palette.border_subtle),
+            border=ft.Border.all(1, self.palette.border_subtle),
             padding=16,
             content=ft.Column(
                 spacing=10,
@@ -182,7 +179,7 @@ class SettingsView(ft.Container):
             ft.Container(
                 bgcolor=self.palette.card_elevated,
                 border_radius=8,
-                padding=ft.padding.symmetric(horizontal=10, vertical=6),
+                padding=ft.Padding.symmetric(horizontal=10, vertical=6),
                 content=ft.Row(
                     alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
                     controls=[
@@ -262,7 +259,8 @@ class SettingsView(ft.Container):
         if not src:
             return
         try:
-            summary = self.import_export.import_json(src, mode=self.import_mode)
+            mode: Literal["merge", "replace"] = "replace" if self.mode_dropdown.value == "replace" else "merge"
+            summary = self.import_export.import_json(src, mode=mode)
             self.status_banner.value = (
                 f"Imported ({summary.mode}): +{summary.added} added, "
                 f"{summary.updated} updated, {summary.skipped} skipped."

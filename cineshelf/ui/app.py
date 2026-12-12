@@ -104,7 +104,7 @@ class CineShelfApp:
             bgcolor=p.surface,
             indicator_color=p.accent_crimson,
             leading=ft.Container(
-                padding=ft.padding.symmetric(vertical=14),
+                padding=ft.Padding.symmetric(vertical=14),
                 content=ft.Column(
                     horizontal_alignment=ft.CrossAxisAlignment.CENTER,
                     spacing=4,
