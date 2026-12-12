@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cineshelf"
+version = "0.1.0"
+description = "Offline-first cross-platform movie and TV watchlist catalogue"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "ahamviraj" }]
+dependencies = [
+    "flet>=0.24.0",
+    "guessit>=3.8.0",
+    "httpx>=0.27.0",
+    "beautifulsoup4>=4.12.0",
+    "pillow>=10.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[project.scripts]
+cineshelf = "main:run_app"
+
+[tool.setuptools.packages.find]
+include = ["cineshelf*"]
+
+[tool.flet]
+org = "com.ahamviraj"
+product = "CineShelf"
+company = "ahamviraj"
+copyright = "Copyright (C) 2026 ahamviraj"
+
+[tool.flet.app]
+path = "."
+
+[tool.flet.android]
+permissions = [
+    "android.permission.INTERNET",
+    "android.permission.READ_EXTERNAL_STORAGE",
+    "android.permission.READ_MEDIA_VIDEO",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
